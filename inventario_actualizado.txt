@@ -1,0 +1,3 @@
+Camiseta,50,15000
+Pantalón,30,25000
+Gorra,15,10000

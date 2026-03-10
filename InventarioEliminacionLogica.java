@@ -16,15 +16,44 @@ public class InventarioEliminacionLogica {
         System.out.println("-------------------------");
     }
 
-    // Métodos a implementar
-    // 1. Marcar un registro como eliminado agregando '#' al inicio si coincide con el producto indicado
+    // 1. Marca el producto con '#' en el archivo original
     public static void marcarEliminado(String nombreArchivo, String productoEliminar) {
-        // Completar implementación
+        String contenido = "";
+        try {
+            Scanner lector = new Scanner(new File(nombreArchivo));
+            while (lector.hasNextLine()) {
+                String linea = lector.nextLine();
+                if (linea.startsWith(productoEliminar)) {
+                    linea = "#" + linea;
+                }
+                contenido += linea + "\n";
+            }
+            lector.close();
+
+            PrintWriter escritor = new PrintWriter(nombreArchivo);
+            escritor.print(contenido);
+            escritor.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
-    // 2. Crear un nuevo archivo sin los registros marcados como eliminados
-    public static void crearArchivoSinEliminados(String archivoOriginal, String archivoNuevo) {
-        // Completar implementación
+    // 2. Crea archivo nuevo solo con líneas que NO tienen '#'
+    public static void crearArchivoSinEliminados(String nombreArchivo, String archivoActualizado) {
+        try {
+            Scanner lector = new Scanner(new File(nombreArchivo));
+            PrintWriter escritor = new PrintWriter(archivoActualizado);
+            while (lector.hasNextLine()) {
+                String linea = lector.nextLine();
+                if (!linea.startsWith("#")) {
+                    escritor.println(linea);
+                }
+            }
+            lector.close();
+            escritor.close();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     public static void main(String[] args) {
@@ -35,10 +64,8 @@ public class InventarioEliminacionLogica {
 
         System.out.print("Ingrese el nombre del producto para eliminar lógicamente: ");
         String productoEliminar = sc.nextLine();
-
         marcarEliminado(archivo, productoEliminar);
         mostrarArchivo(archivo);
-
         String archivoActualizado = "inventario_actualizado.txt";
         crearArchivoSinEliminados(archivo, archivoActualizado);
         mostrarArchivo(archivoActualizado);
